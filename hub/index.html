@@ -25,7 +25,8 @@ h1 { font-size:26px; margin-bottom:8px; }
   text-decoration:none; border-bottom:2px solid #111; }
 .dcard .ref, table a { font-size:12px; color:#888; text-decoration:none; }
 .dcard .ref:hover, table a:hover { color:#111; text-decoration:underline; }
-table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+.tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table { width:100%; min-width:640px; border-collapse:collapse; background:#fff; font-size:13px; }
 th, td { border:1px solid #e5e5e5; padding:10px 12px; text-align:left; vertical-align:top; }
 th { background:#f2f2f2; font-size:12px; }
 .note { margin-top:26px; font-size:12px; color:#999; line-height:1.8; }
@@ -74,6 +75,7 @@ th { background:#f2f2f2; font-size:12px; }
     </div>
   </div>
 
+  <div class="tablewrap">
   <table>
     <tr><th></th><th>A 빌드웰러형</th><th>B 필오디오형</th><th>C 인젠형</th><th>D 리온형</th></tr>
     <tr><th>갤러리</th><td>3열 정사각+사이드 필터</td><td>5열 세로+형태 필터</td><td>4열+업종 탭/정렬</td><td>3열 가로, 필터 없음</td></tr>
@@ -88,6 +90,7 @@ th { background:#f2f2f2; font-size:12px; }
       <td><a href="https://interiorgentleman.com" target="_blank" rel="noopener noreferrer">interiorgentleman.com ↗</a></td>
       <td><a href="https://www.leonspeakers.com/gallery-case-studies" target="_blank" rel="noopener noreferrer">leonspeakers.com ↗</a></td></tr>
   </table>
+  </div>
 
   <p class="note">※ 내부 검토용 데모 — 외부 공개 금지(레퍼런스 사이트의 디자인 문법을 학습 목적으로 재현).
   이미지 자리는 현재 회색 플레이스홀더이며, 생성 이미지 풀 통과분이 도착하면 자동 교체됩니다.
