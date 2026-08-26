@@ -19,8 +19,12 @@ h1 { font-size:26px; margin-bottom:8px; }
 .dcard .tag { font-size:11px; letter-spacing:0.1em; color:#999; }
 .dcard h2 { font-size:19px; margin:8px 0 10px; }
 .dcard p { font-size:13px; color:#555; line-height:1.75; }
-.dcard .go { display:inline-block; margin-top:14px; font-size:13px; font-weight:700;
-  border-bottom:2px solid #111; }
+.dcard .links { display:flex; justify-content:space-between; align-items:baseline;
+  gap:10px; margin-top:14px; flex-wrap:wrap; }
+.dcard .go { display:inline-block; font-size:13px; font-weight:700; color:#111;
+  text-decoration:none; border-bottom:2px solid #111; }
+.dcard .ref, table a { font-size:12px; color:#888; text-decoration:none; }
+.dcard .ref:hover, table a:hover { color:#111; text-decoration:underline; }
 table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
 th, td { border:1px solid #e5e5e5; padding:10px 12px; text-align:left; vertical-align:top; }
 th { background:#f2f2f2; font-size:12px; }
@@ -36,34 +40,38 @@ th { background:#f2f2f2; font-size:12px; }
   모두 모바일·데스크톱 반응형이고, 필터 상태가 URL에 남아 특정 화면을 링크로 공유할 수 있습니다.</p>
 
   <div class="cards">
-    <a class="dcard" href="../demo-builddweller/projects.html">
+    <div class="dcard">
       <div class="tag">DIRECTION A — 빌드웰러형</div>
       <h2>필터 갤러리가 중심인 프로젝트 카탈로그</h2>
       <p>좌측 필터(공간유형·평수·스피커형태)+검색, 3열 정사각 카드, 코드 중심 표기,
       상세는 사진 시퀀스+스펙 표. 사례 수가 많아 보일수록 힘이 세지는 구조.</p>
-      <span class="go">데모 열기 →</span>
-    </a>
-    <a class="dcard" href="../demo-philaudio/index.html">
+      <div class="links"><a class="go" href="../demo-builddweller/projects.html">데모 열기 →</a>
+      <a class="ref" href="https://builddweller.com" target="_blank" rel="noopener noreferrer">원본 레퍼런스: builddweller.com ↗</a></div>
+    </div>
+    <div class="dcard">
       <div class="tag">DIRECTION B — 필오디오형</div>
       <h2>브랜드 무드가 앞서는 미니멀 쇼룸</h2>
       <p>대형 워드마크+선언문 홈, 스피커 형태 필터의 5열 세로 갤러리, 텍스트 최소 상세.
       '업체 소개'보다 '태도'를 먼저 보여주는 구조. (동종 업계 실제 사례의 문법)</p>
-      <span class="go">데모 열기 →</span>
-    </a>
-    <a class="dcard" href="../demo-interiorgentleman/index.html">
+      <div class="links"><a class="go" href="../demo-philaudio/index.html">데모 열기 →</a>
+      <a class="ref" href="https://philaudio.kr" target="_blank" rel="noopener noreferrer">원본 레퍼런스: philaudio.kr ↗</a></div>
+    </div>
+    <div class="dcard">
       <div class="tag">DIRECTION C — 인젠형</div>
       <h2>사장님 화법의 견적 플랫폼</h2>
       <p>업종 탭+하위 필터+평형/가격 정렬, 카드에 "업종 | 평수 | 시공가"를 그대로 노출,
       상세 최상단에 상담 CTA. 전환(상담 신청)을 가장 직접적으로 미는 구조.</p>
-      <span class="go">데모 열기 →</span>
-    </a>
-    <a class="dcard" href="../demo-leonspeakers/index.html">
+      <div class="links"><a class="go" href="../demo-interiorgentleman/index.html">데모 열기 →</a>
+      <a class="ref" href="https://interiorgentleman.com" target="_blank" rel="noopener noreferrer">원본 레퍼런스: interiorgentleman.com ↗</a></div>
+    </div>
+    <div class="dcard">
       <div class="tag">DIRECTION D — 리온형</div>
       <h2>스토리로 읽히는 케이스 스터디</h2>
       <p>피처드 케이스+3열 카드 6~8건 소수 정예, 상세는 과제→해법 2부 서사와
       설치 제품 명세. 기술력·설계력을 깊이 있게 보여주는 구조.</p>
-      <span class="go">데모 열기 →</span>
-    </a>
+      <div class="links"><a class="go" href="../demo-leonspeakers/index.html">데모 열기 →</a>
+      <a class="ref" href="https://www.leonspeakers.com/gallery-case-studies" target="_blank" rel="noopener noreferrer">원본 레퍼런스: leonspeakers.com ↗</a></div>
+    </div>
   </div>
 
   <table>
@@ -74,6 +82,11 @@ th { background:#f2f2f2; font-size:12px; }
     <tr><th>상세 페이지</th><td>사진+스펙 표</td><td>사진 시퀀스</td><td>CTA+스펙 행+사진 대량</td><td>메타 목록+과제/해법 서사</td></tr>
     <tr><th>가격 노출</th><td>문의 유도</td><td>없음</td><td>시공가 공개</td><td>없음(스토리 중심)</td></tr>
     <tr><th>어울리는 전략</th><td>레퍼런스 물량 과시</td><td>브랜드 고급화</td><td>상담 전환 극대화</td><td>기술 신뢰 구축</td></tr>
+    <tr><th>원본 레퍼런스</th>
+      <td><a href="https://builddweller.com" target="_blank" rel="noopener noreferrer">builddweller.com ↗</a></td>
+      <td><a href="https://philaudio.kr" target="_blank" rel="noopener noreferrer">philaudio.kr ↗</a></td>
+      <td><a href="https://interiorgentleman.com" target="_blank" rel="noopener noreferrer">interiorgentleman.com ↗</a></td>
+      <td><a href="https://www.leonspeakers.com/gallery-case-studies" target="_blank" rel="noopener noreferrer">leonspeakers.com ↗</a></td></tr>
   </table>
 
   <p class="note">※ 내부 검토용 데모 — 외부 공개 금지(레퍼런스 사이트의 디자인 문법을 학습 목적으로 재현).
