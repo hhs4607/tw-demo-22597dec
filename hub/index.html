@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>스피커 시공 홈페이지 — 디자인 방향 비교</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Apple SD Gothic Neo","Malgun Gothic",helvetica,sans-serif; color:#222;
+  background:#fafafa; padding:40px 20px 80px; }
+.wrap { max-width:980px; margin:0 auto; }
+h1 { font-size:26px; margin-bottom:8px; }
+.sub { color:#777; font-size:14px; line-height:1.7; margin-bottom:34px; }
+.cards { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:44px; }
+.dcard { background:#fff; border:1px solid #e5e5e5; border-radius:14px; padding:24px;
+  display:block; color:inherit; text-decoration:none; }
+.dcard:hover { border-color:#111; }
+.dcard .tag { font-size:11px; letter-spacing:0.1em; color:#999; }
+.dcard h2 { font-size:19px; margin:8px 0 10px; }
+.dcard p { font-size:13px; color:#555; line-height:1.75; }
+.dcard .go { display:inline-block; margin-top:14px; font-size:13px; font-weight:700;
+  border-bottom:2px solid #111; }
+table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+th, td { border:1px solid #e5e5e5; padding:10px 12px; text-align:left; vertical-align:top; }
+th { background:#f2f2f2; font-size:12px; }
+.note { margin-top:26px; font-size:12px; color:#999; line-height:1.8; }
+@media (max-width:760px) { .cards { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>스피커 시공 홈페이지 — 디자인 방향 비교</h1>
+  <p class="sub">4개 레퍼런스 사이트의 구조·디자인 문법을 각각 본뜬 구동 데모입니다.
+  콘텐츠는 전부 가상의 스피커 시공 사례이며, 브랜드명(TONEWORKS/톤웍스)은 교체용 가칭입니다.<br>
+  모두 모바일·데스크톱 반응형이고, 필터 상태가 URL에 남아 특정 화면을 링크로 공유할 수 있습니다.</p>
+
+  <div class="cards">
+    <a class="dcard" href="../demo-builddweller/projects.html">
+      <div class="tag">DIRECTION A — 빌드웰러형</div>
+      <h2>필터 갤러리가 중심인 프로젝트 카탈로그</h2>
+      <p>좌측 필터(공간유형·평수·스피커형태)+검색, 3열 정사각 카드, 코드 중심 표기,
+      상세는 사진 시퀀스+스펙 표. 사례 수가 많아 보일수록 힘이 세지는 구조.</p>
+      <span class="go">데모 열기 →</span>
+    </a>
+    <a class="dcard" href="../demo-philaudio/index.html">
+      <div class="tag">DIRECTION B — 필오디오형</div>
+      <h2>브랜드 무드가 앞서는 미니멀 쇼룸</h2>
+      <p>대형 워드마크+선언문 홈, 스피커 형태 필터의 5열 세로 갤러리, 텍스트 최소 상세.
+      '업체 소개'보다 '태도'를 먼저 보여주는 구조. (동종 업계 실제 사례의 문법)</p>
+      <span class="go">데모 열기 →</span>
+    </a>
+    <a class="dcard" href="../demo-interiorgentleman/index.html">
+      <div class="tag">DIRECTION C — 인젠형</div>
+      <h2>사장님 화법의 견적 플랫폼</h2>
+      <p>업종 탭+하위 필터+평형/가격 정렬, 카드에 "업종 | 평수 | 시공가"를 그대로 노출,
+      상세 최상단에 상담 CTA. 전환(상담 신청)을 가장 직접적으로 미는 구조.</p>
+      <span class="go">데모 열기 →</span>
+    </a>
+    <a class="dcard" href="../demo-leonspeakers/index.html">
+      <div class="tag">DIRECTION D — 리온형</div>
+      <h2>스토리로 읽히는 케이스 스터디</h2>
+      <p>피처드 케이스+3열 카드 6~8건 소수 정예, 상세는 과제→해법 2부 서사와
+      설치 제품 명세. 기술력·설계력을 깊이 있게 보여주는 구조.</p>
+      <span class="go">데모 열기 →</span>
+    </a>
+  </div>
+
+  <table>
+    <tr><th></th><th>A 빌드웰러형</th><th>B 필오디오형</th><th>C 인젠형</th><th>D 리온형</th></tr>
+    <tr><th>갤러리</th><td>3열 정사각+사이드 필터</td><td>5열 세로+형태 필터</td><td>4열+업종 탭/정렬</td><td>3열 가로, 필터 없음</td></tr>
+    <tr><th>사례 수 감각</th><td>수백 건 확장형</td><td>수십 건 무드형</td><td>수백 건 검색형</td><td>6~8건 심층형</td></tr>
+    <tr><th>카드 정보</th><td>이름+코드</td><td>이름+날짜</td><td>이름+업종|평수|가격</td><td>제목+한줄 스토리</td></tr>
+    <tr><th>상세 페이지</th><td>사진+스펙 표</td><td>사진 시퀀스</td><td>CTA+스펙 행+사진 대량</td><td>메타 목록+과제/해법 서사</td></tr>
+    <tr><th>가격 노출</th><td>문의 유도</td><td>없음</td><td>시공가 공개</td><td>없음(스토리 중심)</td></tr>
+    <tr><th>어울리는 전략</th><td>레퍼런스 물량 과시</td><td>브랜드 고급화</td><td>상담 전환 극대화</td><td>기술 신뢰 구축</td></tr>
+  </table>
+
+  <p class="note">※ 내부 검토용 데모 — 외부 공개 금지(레퍼런스 사이트의 디자인 문법을 학습 목적으로 재현).
+  이미지 자리는 현재 회색 플레이스홀더이며, 생성 이미지 풀 통과분이 도착하면 자동 교체됩니다.
+  타 업체의 이미지·문구는 일절 사용하지 않았습니다.</p>
+</div>
+</body>
+</html>

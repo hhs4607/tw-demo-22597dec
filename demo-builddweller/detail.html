@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PROJECT | TONEWORKS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-row">
+    <a class="logo" href="index.html">toneworks<sup>®</sup></a>
+    <nav class="nav">
+      <a href="index.html">SOUND</a><a href="index.html">SERVICE</a>
+      <a class="on" href="projects.html">PROJECTS</a>
+      <a href="index.html">STORE</a><a href="index.html">ABOUT</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="pill black" href="#" onclick="return false;">TW™ 무료 실측</a>
+      <a class="pill line" href="#" onclick="return false;">서비스 신청</a>
+    </div>
+  </div>
+</header>
+<a class="back" href="javascript:history.back()">← PROJECTS 목록으로</a>
+
+<div class="dwrap" id="dwrap"></div>
+
+<footer>
+  <p>toneworks | 톤웍스 (데모 가칭) — 본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례는 가상의 예시입니다.</p>
+</footer>
+<div class="kakao"><span class="dot">●</span> 문의</div>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+const id = new URLSearchParams(location.search).get("id");
+const it = PROJECTS.find(p => p.id === id) || PROJECTS[0];
+document.title = it.id + " : TONEWORKS";
+document.getElementById("dwrap").innerHTML = `
+  <div class="dimgs">
+    ${it.imgs.map(f => `<div class="thumb"><img src="../shared/images/${f}.jpg" alt="${it.en}" onerror="phSwap(this,'${it.en}')"></div>`).join("")}
+  </div>
+  <div class="dpanel">
+    <h1>${it.id}</h1>
+    <div class="inq">시공 문의(상세정보 참조)</div>
+    <div class="one">${it.one}</div>
+    <div class="dsc">${it.desc}</div>
+    <table class="spec">
+      <tr><td>Client / 클라이언트</td><td>${it.en} (${it.kr})</td></tr>
+      <tr><td>Site / 공간 유형</td><td>${it.space}</td></tr>
+      <tr><td>Volume / 공간 규모</td><td>${it.size} (${it.py}평) / ${it.dims}</td></tr>
+      <tr><td>Speaker / 설치 스피커</td><td>${it.gear}</td></tr>
+      <tr><td>Type / 설치 방식</td><td>${it.spk}</td></tr>
+      <tr><td colspan="2">${it.crew}</td></tr>
+    </table>
+    <a class="cta" href="#" onclick="return false;">카카오톡으로 상담하기</a>
+  </div>`;
+</script>
+</body>
+</html>

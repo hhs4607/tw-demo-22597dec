@@ -1,0 +1,74 @@
+/* demo-philaudio — centered minimal wordmark grammar per crawl tokens */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:16px;
+  color:#111; background:#fff; }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; display:block; }
+
+.wordmark { text-align:center; font-size:50px; font-weight:700; letter-spacing:0.42em;
+  padding:56px 10px 8px; }
+.wordmark a { letter-spacing:inherit; }
+.nav { display:flex; justify-content:center; gap:34px; font-size:12px; letter-spacing:0.08em;
+  color:#555; padding:16px 0 4px; }
+.nav a.on { color:#111; font-weight:700; }
+
+/* home */
+.statement { max-width:880px; margin:70px auto 0; padding:0 24px; text-align:center; }
+.statement h2 { font-size:24px; font-weight:400; line-height:1.6; letter-spacing:0.02em; }
+.philo { display:flex; gap:60px; max-width:1100px; margin:80px auto; padding:0 24px;
+  align-items:center; }
+.philo .txt { flex:1; font-size:15px; color:#333; line-height:2.0; }
+.philo .txt p + p { margin-top:18px; }
+.philo .pic { flex:0 0 454px; }
+.philo .pframe { width:454px; aspect-ratio:454/606; overflow:hidden; background:#eee; }
+.philo .pframe img { width:100%; height:100%; object-fit:cover; }
+/* tone grading calibrated vs philaudio gallery thumbnails (02_Crawl/tone-analysis.json) */
+.pframe img, .mtile img { filter:brightness(1.44) saturate(0.64) contrast(0.80) hue-rotate(-5deg); /* codex tone round3 final */ }
+.marquee { overflow:hidden; margin:60px 0 90px; }
+.mtrack { display:flex; gap:16px; width:max-content; animation:mq 60s linear infinite; }
+.mtile { width:230px; height:230px; flex:0 0 230px; overflow:hidden; background:#eee; }
+.mtile img { width:100%; height:100%; object-fit:cover; }
+@keyframes mq { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+/* project gallery */
+.filters { display:flex; justify-content:center; gap:34px; font-size:14px; color:#888;
+  padding:36px 0 30px; flex-wrap:wrap; }
+.filters span { cursor:pointer; }
+.filters span.on { color:#111; }
+.pgrid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px 10px;
+  padding:0 106px 90px; }
+.pcard { cursor:pointer; display:block; color:inherit; }
+.filters span:focus-visible { outline:1px solid #111; outline-offset:3px; }
+.pcard .pframe { aspect-ratio:235/313; overflow:hidden; background:#ececec; }
+.pcard .pframe img { width:100%; height:100%; object-fit:cover; }
+.pcard .cap { text-align:center; font-size:14px; margin-top:12px; }
+.pcard .cap .dt { font-size:11px; color:#999; margin-top:3px; }
+.ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+  color:#9a9a9a; font-size:12px; background:
+  repeating-linear-gradient(45deg,#ececec,#ececec 12px,#e4e4e4 12px,#e4e4e4 24px); }
+
+/* detail */
+.dhead { text-align:center; padding:40px 24px 8px; }
+.dhead h1 { font-size:22px; font-weight:700; letter-spacing:0.04em; }
+.dhead .credit { font-size:13px; color:#888; margin-top:8px; }
+.dseq { max-width:900px; margin:36px auto 90px; padding:0 24px; display:flex;
+  flex-direction:column; gap:18px; }
+.dseq .pframe { aspect-ratio:4/3; overflow:hidden; background:#eee; }
+.dseq .pframe img { width:100%; height:100%; object-fit:cover; }
+
+footer { border-top:1px solid #eee; text-align:center; font-size:12px; color:#999;
+  line-height:1.9; padding:34px 20px 60px; }
+.kakao { position:fixed; right:22px; bottom:22px; background:#fff; color:#2f2f2f;
+  border-radius:999px; padding:12px 18px; font-size:13px; font-weight:700; cursor:pointer; z-index:9;
+  box-shadow:0 3px 14px rgba(0,0,0,0.18); }
+.kakao::before { content:"● "; color:#ffe812; }
+
+@media (max-width:900px) {
+  .wordmark { font-size:22px; letter-spacing:0.22em; padding-top:30px; }
+  .philo { flex-direction:column; gap:30px; }
+  .philo .pic { flex:auto; }
+  .philo .pframe { width:100%; }
+  .pgrid { grid-template-columns:repeat(2,1fr); padding:0 16px 60px; }
+  .nav { gap:18px; flex-wrap:wrap; padding:14px 12px 2px; }
+  .filters { gap:16px; font-size:12px; padding:26px 12px 20px; }
+}

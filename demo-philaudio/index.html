@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>toneworks — 공간을 위한 스피커</title>
+<link rel="stylesheet" href="style.css">
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+</script>
+</head>
+<body>
+<div class="wordmark"><a href="index.html">toneworks</a></div>
+<nav class="nav">
+  <a class="on" href="index.html">HOME</a>
+  <a href="#" onclick="return false;">ABOUT</a>
+  <a href="project.html">PROJECT</a>
+  <a href="#" onclick="return false;">STORE</a>
+  <a href="#" onclick="return false;">CONTACT</a>
+</nav>
+
+<section class="statement">
+  <h2>공간의 인상은 마지막에 소리로 완성됩니다.<br>
+  톤웍스는 상업 공간을 위한 스피커를 만들고, 설치하고, 조율합니다.</h2>
+</section>
+
+<section class="philo">
+  <div class="txt">
+    <p>우리는 스피커를 오디오 기기가 아니라 공간의 마감재라고 생각합니다.
+    조명과 가구가 공간의 인상을 만들듯, 소리는 머무는 시간의 질감을 만듭니다.</p>
+    <p>카페의 낮과 바의 밤, 식당의 피크 타임은 서로 다른 소리를 요구합니다.
+    톤웍스는 업장의 운영 시간표에 맞춰 스피커의 위치·형태·튜닝을 설계합니다.</p>
+    <p>매립형, 벽부형, 스탠딩, 그리고 공간 맞춤 커스텀까지 —
+    모든 시공은 실측에서 시작해 청음 조율로 끝납니다.</p>
+  </div>
+  <div class="pic"><div class="pframe"><img src="../shared/images/pool-30.jpg" alt="toneworks install" onerror="phSwap(this,'PORTRAIT')"></div></div>
+</section>
+
+<div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+
+<footer>
+  <p>toneworks | 톤웍스 (데모 가칭)</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례는 가상의 예시입니다.</p>
+</footer>
+<div class="kakao">톡상담</div>
+
+<script src="data.js"></script>
+<script>
+const tiles = PROJECTS.concat(PROJECTS).map(it => `
+  <a class="mtile" href="detail.html?id=${it.id}">
+    <img src="../shared/images/${it.img}.jpg" alt="${it.name}" onerror="phSwap(this,'${it.name}')">
+  </a>`).join("");
+document.getElementById("mtrack").innerHTML = tiles;
+</script>
+</body>
+</html>

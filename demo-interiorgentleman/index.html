@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>톤웍스 — 상업공간 스피커 시공 플랫폼</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html">TONEWORKS</a>
+  <nav class="hnav">
+    <a href="portfolio.html">포트폴리오</a>
+    <a href="#" onclick="return false;">이용가이드</a>
+    <a href="#" onclick="return false;">고객후기</a>
+    <a href="#" onclick="return false;">파트너스</a>
+  </nav>
+  <input class="hsearch" placeholder="Search">
+  <a class="hpill" href="#" onclick="return false;">예상견적</a>
+  <a class="hpill" href="#" onclick="return false;">무료견적신청</a>
+</header>
+
+<section class="hero">
+  <h1>사장님!<br>어떤 <b>공간의 소리</b>를 찾으세요?</h1>
+  <p>업종·평수만 고르면, 우리 매장에 맞는 스피커 시공 사례를 바로 보여드립니다.</p>
+</section>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="sechead">
+  <h2>BEST 스피커 시공</h2>
+  <p>가장 많이 상담으로 이어진 시공 사례</p>
+</div>
+<div class="beststrip" id="best"></div>
+
+<footer>
+  <p>TONEWORKS | 톤웍스 (데모 가칭) — 상업공간 스피커 시공 플랫폼</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례·가격은 가상의 예시입니다.</p>
+</footer>
+<div class="talk">TALK</div>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+const ICONS = {"카페":"☕","술집·바":"🍸","식당":"🍜","매장":"🛍️","뷰티":"💇","오피스":"💼","기타":"✨"};
+document.getElementById("tiles").innerHTML = TABS.slice(1).map(t => `
+  <a class="tile" href="portfolio.html?tab=${encodeURIComponent(t)}">
+    <div class="ic">${ICONS[t]||"♪"}</div><p>${t}</p></a>`).join("")
+  + `<a class="tile" href="portfolio.html"><div class="ic">★</div><p>BEST</p></a>`;
+document.getElementById("best").innerHTML = BEST_IDS.slice(0,4).map(id => {
+  const it = PROJECTS.find(p => p.id === id);
+  return `<a class="card" href="detail.html?id=${it.id}">
+    <div class="thumb"><img src="../shared/images/${it.img}.jpg" alt="${it.name}" onerror="phSwap(this,'${it.name}')"></div>
+    <div class="cap"><div class="nm">${it.name}</div>
+    <div class="mt">${it.sub} | ${it.py}평${it.rm?"(리모델링)":""} | ${priceStr(it)}</div></div></a>`;
+}).join("");
+</script>
+</body>
+</html>

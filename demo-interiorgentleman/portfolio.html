@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>포트폴리오 — 톤웍스</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html">TONEWORKS</a>
+  <nav class="hnav">
+    <a class="on" href="portfolio.html">포트폴리오</a>
+    <a href="#" onclick="return false;">이용가이드</a>
+    <a href="#" onclick="return false;">고객후기</a>
+    <a href="#" onclick="return false;">파트너스</a>
+  </nav>
+  <input class="hsearch" placeholder="Search" aria-label="시공 사례 검색">
+  <span class="hsns">b</span><span class="hsns">◉</span><span class="hsns">▶</span>
+  <a class="hpill" href="#" onclick="return false;">예상견적</a>
+  <a class="hpill" href="#" onclick="return false;">무료견적신청</a>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="subs" id="subs"></div>
+<div class="toolrow">
+  <div class="sort">
+    <button id="sortPy">평형</button><button id="sortPr">가격</button>
+  </div>
+  <div class="crumb" id="crumb"></div>
+</div>
+<div class="grid" id="grid"></div>
+
+<footer>
+  <p>TONEWORKS | 톤웍스 (데모 가칭) — 상업공간 스피커 시공 플랫폼</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례·가격은 가상의 예시입니다.</p>
+</footer>
+<div class="talk">TALK</div>
+
+<script src="data.js"></script>
+<script>
+let state = {tab:"BEST", sub:"전체", sort:null, dir:1};
+const p0 = new URLSearchParams(location.search);
+if (p0.get("tab")) state.tab = p0.get("tab");
+if (p0.get("sub")) state.sub = p0.get("sub");
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+function list(){
+  let l;
+  if (state.tab === "BEST") l = BEST_IDS.map(id => PROJECTS.find(p => p.id === id));
+  else l = PROJECTS.filter(p => p.tab === state.tab && (state.sub === "전체" || p.sub === state.sub || (state.sub === "그 외" && !SUBS[state.tab].slice(1,-1).includes(p.sub))));
+  if (state.sort === "py") l = [...l].sort((a,b) => (a.py-b.py)*state.dir);
+  if (state.sort === "pr") l = [...l].sort((a,b) => ((a.price??1e9)-(b.price??1e9))*state.dir);
+  return l;
+}
+function cardHTML(it){
+  return `<a class="card" href="detail.html?id=${it.id}">
+    <div class="thumb"><img src="../shared/images/${it.img}.jpg" alt="${it.name}" onerror="phSwap(this,'${it.name}')"></div>
+    <div class="cap"><div class="nm">${it.name}</div>
+    <div class="mt">${it.sub} | ${it.py}평${it.rm?"(리모델링)":""} | ${priceStr(it)}</div></div></a>`;
+}
+function keyable(el, fn){
+  el.onclick = fn;
+  el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } };
+}
+function apply(){
+  document.getElementById("tabs").innerHTML = TABS.map(t =>
+    `<span class="${t===state.tab?"on":""}" data-t="${t}" tabindex="0" role="button">${t}</span>`).join("");
+  document.querySelectorAll("#tabs span").forEach(s => keyable(s, () => {
+    state.tab = s.dataset.t; state.sub = "전체"; apply();
+  }));
+  const subs = state.tab === "BEST" ? [] : SUBS[state.tab];
+  document.getElementById("subs").innerHTML = subs.map(s =>
+    `<span class="${s===state.sub?"on":""}" data-s="${s}" tabindex="0" role="button">${s}</span>`).join("");
+  document.querySelectorAll("#subs span").forEach(s => keyable(s, () => { state.sub = s.dataset.s; apply(); }));
+  document.getElementById("sortPy").className = state.sort==="py" ? "on" : "";
+  document.getElementById("sortPr").className = state.sort==="pr" ? "on" : "";
+  document.getElementById("crumb").textContent =
+    state.tab === "BEST" ? "BEST" : `${state.tab} : ${state.sub}`;
+  document.getElementById("grid").innerHTML = list().map(cardHTML).join("");
+  const p = new URLSearchParams();
+  if (state.tab !== "BEST") p.set("tab", state.tab);
+  if (state.sub !== "전체") p.set("sub", state.sub);
+  history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString() : ""));
+}
+document.getElementById("sortPy").onclick = () => { state.dir = state.sort==="py" ? -state.dir : 1; state.sort = "py"; apply(); };
+document.getElementById("sortPr").onclick = () => { state.dir = state.sort==="pr" ? -state.dir : 1; state.sort = "pr"; apply(); };
+apply();
+</script>
+</body>
+</html>

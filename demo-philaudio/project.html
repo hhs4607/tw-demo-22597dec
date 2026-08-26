@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PROJECT — toneworks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wordmark"><a href="index.html">toneworks</a></div>
+<nav class="nav">
+  <a href="index.html">HOME</a>
+  <a href="#" onclick="return false;">ABOUT</a>
+  <a class="on" href="project.html">PROJECT</a>
+  <a href="#" onclick="return false;">STORE</a>
+  <a href="#" onclick="return false;">CONTACT</a>
+</nav>
+
+<div class="filters" id="filters"></div>
+<div class="pgrid" id="pgrid"></div>
+
+<footer>
+  <p>toneworks | 톤웍스 (데모 가칭)</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례는 가상의 예시입니다.</p>
+</footer>
+<div class="kakao">톡상담</div>
+
+<script src="data.js"></script>
+<script>
+const CATS = ["All","BUILT-IN SPEAKER","STANDING SPEAKER","WALL-MOUNT SPEAKER"];
+let cat = new URLSearchParams(location.search).get("cat") || "All";
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+function apply(){
+  document.getElementById("filters").innerHTML = CATS.map(c =>
+    `<span class="${c===cat?"on":""}" data-c="${c}" tabindex="0" role="button">${c}</span>`).join("");
+  document.querySelectorAll("#filters span").forEach(s => {
+    const pick = () => { cat = s.dataset.c; apply(); };
+    s.onclick = pick;
+    s.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+  });
+  const list = PROJECTS.filter(it => cat === "All" || it.cat === cat);
+  document.getElementById("pgrid").innerHTML = list.map(it => `
+    <a class="pcard" href="detail.html?id=${it.id}">
+      <div class="pframe"><img src="../shared/images/${it.img}.jpg" alt="${it.name}" onerror="phSwap(this,'${it.name}')"></div>
+      <div class="cap">${it.name}<div class="dt">${it.date}</div></div>
+    </a>`).join("");
+  const p = new URLSearchParams(); if (cat !== "All") p.set("cat", cat);
+  history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString() : ""));
+}
+apply();
+</script>
+</body>
+</html>

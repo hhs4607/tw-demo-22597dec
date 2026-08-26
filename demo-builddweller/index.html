@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TONEWORKS | 톤웍스 — 커스텀 스피커 시공</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-row">
+    <a class="logo" href="index.html">toneworks<sup>®</sup></a>
+    <nav class="nav">
+      <a href="#" onclick="return false;">SOUND</a><a href="#" onclick="return false;">SERVICE</a>
+      <a href="projects.html">PROJECTS</a>
+      <a href="#" onclick="return false;">STORE</a><a href="#" onclick="return false;">ABOUT</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="pill black" href="#" onclick="return false;">TW™ 무료 실측</a>
+      <a class="pill line" href="#" onclick="return false;">서비스 신청</a>
+    </div>
+  </div>
+  <div class="hdr-sub"><span>LOG IN</span><span>CART</span></div>
+</header>
+
+<section class="home-head">
+  <p class="t1">SPEAKER SOLUTION Projects</p>
+  <p class="t2"><b>TONEWORKS SOUND SYSTEM™</b>으로 만든 <b>카페·바·식당</b>의 맞춤형 인테리어 스피커</p>
+</section>
+
+<div class="strip" id="strip"></div>
+
+<section class="banners">
+  <a class="banner" href="#" onclick="return false;"><b>실측부터 튜닝까지, 시공의 전 과정</b><span>ABOUT SPEAKER SOLUTION</span></a>
+  <a class="banner" href="projects.html"><b>공간 유형별 시공 사례 보기</b><span>EXPLORE PROJECTS</span></a>
+  <a class="banner" href="#" onclick="return false;"><b>우리 매장에 맞는 구성 상담하기</b><span>START SPEAKER SOLUTION</span></a>
+</section>
+
+<footer>
+  <div class="fnav"><span>SOUND</span><span>SERVICE</span><a href="projects.html">PROJECTS</a><span>STORE</span><span>ABOUT</span></div>
+  <p>toneworks | 톤웍스 (데모 가칭 — 실제 업체명으로 교체 예정)</p>
+  <p>Open hours : MON - FRI / 10:00 - 19:00 · Contact : hello@toneworks.example · 카카오채널 : 톤웍스</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례·가격은 가상의 예시입니다.</p>
+</footer>
+<div class="kakao"><span class="dot">●</span> 문의</div>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+document.getElementById("strip").innerHTML = PROJECTS.slice(0, 10).map(it => `
+  <a class="card" href="detail.html?id=${it.id}">
+    <div class="thumb"><img src="../shared/images/${it.img}.jpg" alt="${it.en}" onerror="phSwap(this,'${it.en}')"></div>
+    <div class="cap"><div class="nm">${it.en} (${it.kr})</div><div class="cd">${it.id}</div></div>
+  </a>`).join("");
+</script>
+</body>
+</html>

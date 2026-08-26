@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PROJECT — toneworks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wordmark"><a href="index.html">toneworks</a></div>
+<nav class="nav">
+  <a href="index.html">HOME</a>
+  <a href="#" onclick="return false;">ABOUT</a>
+  <a class="on" href="project.html">PROJECT</a>
+  <a href="#" onclick="return false;">STORE</a>
+  <a href="#" onclick="return false;">CONTACT</a>
+</nav>
+
+<div class="dhead" id="dhead"></div>
+<div class="dseq" id="dseq"></div>
+
+<footer>
+  <p>toneworks | 톤웍스 (데모 가칭)</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례는 가상의 예시입니다.</p>
+</footer>
+<div class="kakao">톡상담</div>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+const id = new URLSearchParams(location.search).get("id");
+const it = PROJECTS.find(p => p.id === id) || PROJECTS[0];
+document.title = it.name + " — toneworks";
+document.getElementById("dhead").innerHTML =
+  `<h1>${it.name}</h1><div class="credit">SPEAKER : toneworks — ${it.cat} · ${it.date}</div>`;
+document.getElementById("dseq").innerHTML = it.imgs.map(f =>
+  `<div class="pframe"><img src="../shared/images/${f}.jpg" alt="${it.name}" onerror="phSwap(this,'${it.name}')"></div>`).join("");
+</script>
+</body>
+</html>

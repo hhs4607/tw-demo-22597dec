@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Case Study — TONEWORKS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="tlogo" href="index.html">Toneworks</a>
+  <nav class="tnav">
+    <a href="#" onclick="return false;">COMMERCIAL</a>
+    <a class="on" href="index.html">CASE STUDIES</a>
+    <a href="#" onclick="return false;">RESOURCES</a>
+    <a href="#" onclick="return false;">ABOUT</a>
+    <a href="#" onclick="return false;">CONTACT</a>
+  </nav>
+</div>
+
+<div class="crumbs">Home &gt; Case Studies</div>
+<article class="dart" id="dart"></article>
+
+<footer>
+  <p>TONEWORKS | 톤웍스 (데모 가칭)</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례는 가상의 예시입니다.</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+const id = new URLSearchParams(location.search).get("id");
+const c = CASES.find(x => x.id === id) || CASES[0];
+document.title = c.title + " — TONEWORKS";
+document.getElementById("dart").innerHTML = `
+  <h1 class="serif">${c.title}</h1>
+  <div class="dmeta-top"><b>CASE STUDIES</b> · TONEWORKS · ${c.date}</div>
+  <div class="metalist">
+    <div><span class="k">Client</span><span>${c.client}</span></div>
+    <div><span class="k">Location</span><span>${c.loc}</span></div>
+    <div><span class="k">The Space</span><span>${c.space}</span></div>
+    <div><span class="k">Products Specified</span><span>${c.gear}</span></div>
+    <div><span class="k">Duration</span><span>${c.dur}</span></div>
+    <div><span class="k">Notes</span><span>${c.note}</span></div>
+  </div>
+  <div class="thumb"><img src="../shared/images/${c.img}.jpg" alt="${c.title} — 히어로 사진" onerror="phSwap(this,'HERO')"></div>
+  <h2 class="sec serif">과제 <small class="sub-en">The Challenge</small></h2>
+  <p class="body">${c.ch}</p>
+  <h2 class="sec serif">해법 <small class="sub-en">The Solution</small></h2>
+  <p class="body">${c.so}</p>
+  ${c.imgs.slice(1).map((f, i) => `<div class="thumb"><img src="../shared/images/${f}.jpg" alt="${c.title} — 시공 사진 ${i+2}" onerror="phSwap(this,'PHOTO')"></div>`).join("")}
+  <a class="dcta" href="#" onclick="return false;">READY TO GET STARTED? — 상담 신청</a>`;
+</script>
+</body>
+</html>

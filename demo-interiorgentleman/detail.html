@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>시공 사례 — 톤웍스</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="logo" href="index.html">TONEWORKS</a>
+  <nav class="hnav">
+    <a class="on" href="portfolio.html">포트폴리오</a>
+    <a href="#" onclick="return false;">이용가이드</a>
+    <a href="#" onclick="return false;">고객후기</a>
+    <a href="#" onclick="return false;">파트너스</a>
+  </nav>
+  <a class="hpill" href="#" onclick="return false;">예상견적</a>
+  <a class="hpill" href="#" onclick="return false;">무료견적신청</a>
+</header>
+
+<div class="dwrap" id="dwrap"></div>
+
+<footer>
+  <p>TONEWORKS | 톤웍스 (데모 가칭) — 상업공간 스피커 시공 플랫폼</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례·가격은 가상의 예시입니다.</p>
+</footer>
+<div class="talk">TALK</div>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+const id = new URLSearchParams(location.search).get("id");
+const it = PROJECTS.find(p => p.id === id) || PROJECTS[0];
+document.title = it.name + " — 톤웍스";
+const rel = PROJECTS.filter(p => p.tab === it.tab && p.id !== it.id).slice(0, 4);
+document.getElementById("dwrap").innerHTML = `
+  <h1>${it.name}</h1>
+  <a class="dcta" href="#" onclick="return false;">이 구성 상담하기</a>
+  <div class="specrow">
+    <div><div class="k">업종</div><div class="v">${it.tab} / ${it.sub}</div></div>
+    <div><div class="k">평수</div><div class="v">${it.py}평형${it.rm?" · 리모델링":""}</div></div>
+    <div><div class="k">시공가</div><div class="v">${priceStr(it)}</div></div>
+    <div><div class="k">시공 기간</div><div class="v">${it.dur}</div></div>
+    <div><div class="k">시기</div><div class="v">${it.period}</div></div>
+    <div><div class="k">코드</div><div class="v">${it.id}</div></div>
+  </div>
+  <div class="tagcloud">${it.tags.map(t => `<span>${t}</span>`).join("")}</div>
+  <div class="dphotos">${it.imgs.map(f =>
+    `<div class="thumb"><img src="../shared/images/${f}.jpg" alt="${it.name}" onerror="phSwap(this,'${it.name}')"></div>`).join("")}</div>
+  <div class="related"><h3>비슷한 시공 둘러보기</h3>
+    <div class="relgrid">${rel.map(r => `
+      <a class="card" href="detail.html?id=${r.id}">
+        <div class="thumb"><img src="../shared/images/${r.img}.jpg" alt="${r.name}" onerror="phSwap(this,'${r.name}')"></div>
+        <div class="cap"><div class="nm">${r.name}</div><div class="mt">${r.sub} | ${r.py}평 | ${priceStr(r)}</div></div>
+      </a>`).join("")}</div>
+  </div>`;
+</script>
+</body>
+</html>

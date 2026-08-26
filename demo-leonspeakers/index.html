@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Case Studies — TONEWORKS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="tlogo" href="index.html">Toneworks</a>
+  <nav class="tnav">
+    <a href="#" onclick="return false;">COMMERCIAL</a>
+    <a class="on" href="index.html">CASE STUDIES</a>
+    <a href="#" onclick="return false;">RESOURCES</a>
+    <a href="#" onclick="return false;">ABOUT</a>
+    <a href="#" onclick="return false;">CONTACT</a>
+  </nav>
+  <input class="tsearch" placeholder="Search case studies...">
+</div>
+
+<section class="hero" id="hero"></section>
+
+<div class="sect"><h2 class="serif">Case Studies</h2></div>
+<div class="cgrid" id="cgrid"></div>
+
+<section class="ctaband">
+  <h2 class="serif">시작할 준비가 되셨나요?</h2>
+  <p>업장의 도면 또는 사진 한 장이면 첫 상담을 시작할 수 있습니다.</p>
+  <a href="#" onclick="return false;">GET STARTED</a>
+</section>
+
+<footer>
+  <p>TONEWORKS | 톤웍스 (데모 가칭)</p>
+  <p>본 페이지는 디자인 비교용 내부 데모이며 모든 시공 사례는 가상의 예시입니다.</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+function phSwap(img, label){
+  const d = document.createElement("div"); d.className = "ph"; d.textContent = label;
+  img.replaceWith(d);
+}
+const feat = CASES.find(c => c.featured) || CASES[0];
+document.getElementById("hero").innerHTML = `
+  <div class="bg"><img src="../shared/images/${feat.img}.jpg" alt="${feat.title}" onerror="phSwap(this,'FEATURED')"></div>
+  <div class="in">
+    <div class="band">CASE STUDY</div>
+    <h1>${feat.title}</h1>
+    <p>${feat.teaser}</p>
+    <a class="rm" href="detail.html?id=${feat.id}">READ MORE</a>
+  </div>`;
+document.getElementById("cgrid").innerHTML = CASES.filter(c => !c.featured).map(c => `
+  <a class="ccard" href="detail.html?id=${c.id}">
+    <div class="thumb"><img src="../shared/images/${c.img}.jpg" alt="${c.title}" onerror="phSwap(this,'${c.client}')"></div>
+    <h3>${c.title}</h3>
+    <p>${c.teaser}</p>
+  </a>`).join("");
+</script>
+</body>
+</html>
