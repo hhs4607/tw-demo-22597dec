@@ -94,4 +94,11 @@ footer { border-top:1px solid #eee; padding:30px 40px 60px; font-size:12px; colo
   .tiles { grid-template-columns:repeat(4,1fr); }
   .relgrid { grid-template-columns:repeat(2,1fr); }
   .hero h1 { font-size:22px; }
+  /* header: keep logo + 2 pills on one row at >=360px; pills right-aligned when they wrap */
+  .hdr { justify-content:flex-end; }
+  .logo { font-size:20px; margin-right:auto; } /* logo hugs left, pills pushed right */
+  .hsns { display:none; }
+  .hpill { font-size:12px; padding:8px 10px; }
+  /* tiles: fluid icon so 4 columns fit 320px phones */
+  .tile .ic { width:100%; max-width:64px; height:auto; aspect-ratio:1/1; }
 }

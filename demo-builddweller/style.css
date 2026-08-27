@@ -28,6 +28,7 @@ img { max-width:100%; display:block; }
 .search { width:100%; background:#f2f2f2; border:0; border-radius:6px; padding:9px 12px; font-size:12px; }
 .fgroup { border-bottom:1px solid #e5e5e5; padding:10px 0; }
 .fgroup summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; font-size:13px; }
+.fgroup summary::-webkit-details-marker { display:none; } /* Safari shows a triangle otherwise */
 .fgroup summary::after { content:"+"; color:#888; }
 .fgroup[open] summary::after { content:"-"; }
 .fgroup ul { list-style:none; margin-top:8px; }
@@ -103,4 +104,6 @@ footer .fnav { display:flex; gap:22px; font-size:12px; color:#333; margin-bottom
   .dpanel { position:static; }
   .banners { grid-template-columns:1fr; }
   .hdr { padding:12px 16px 4px; }
+  footer .fnav { flex-wrap:wrap; row-gap:6px; } /* 5 items overflowed 320px phones */
+  .search { font-size:16px; } /* <16px triggers iOS Safari auto-zoom on focus */
 }

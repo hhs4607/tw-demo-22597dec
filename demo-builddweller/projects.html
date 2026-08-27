@@ -122,6 +122,8 @@ function apply(){
 document.getElementById("more").onclick = () => { state.shown += PAGE; apply(); };
 document.getElementById("q").oninput = e => { state.q = e.target.value; state.shown = PAGE; apply(); };
 readURL(); apply();
+// mobile: start with filter accordions collapsed (reference site does), so the grid is near the top
+if (window.matchMedia("(max-width:900px)").matches) document.querySelectorAll(".fgroup").forEach(d => { d.open = false; });
 </script>
 </body>
 </html>
