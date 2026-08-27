@@ -106,4 +106,9 @@ footer .fnav { display:flex; gap:22px; font-size:12px; color:#333; margin-bottom
   .hdr { padding:12px 16px 4px; }
   footer .fnav { flex-wrap:wrap; row-gap:6px; } /* 5 items overflowed 320px phones */
   .search { font-size:16px; } /* <16px triggers iOS Safari auto-zoom on focus */
+  /* filter items as horizontal chips (a vertical one-per-line list read as broken on phones) */
+  .fgroup ul { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; padding-bottom:4px; }
+  .fgroup li { padding:7px 12px; border:1px solid #ddd; border-radius:999px; color:#555; }
+  .fgroup li.on { background:#111; color:#fff; border-color:#111; font-weight:700; }
+  .fgroup li.on::before { content:none; }
 }
